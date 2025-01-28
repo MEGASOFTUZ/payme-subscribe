@@ -19,7 +19,7 @@ class PaymeSubscribe
     public function __construct()
     {
         try {
-            $config = config('payme');
+            $config = config('payme-subscribe');
             $proxy_url = $this->config['proxy_url'] ?? (($config['proxy_proto'] ?? '') . '://' . ($config['proxy_host'] ?? '') . ':' . ($config['proxy_port'] ?? '')) ?? '';
             $options = is_string($proxy_url) && str_contains($proxy_url, '://') && strlen($proxy_url) > 12 ? ['proxy' => $proxy_url] : [];
 
