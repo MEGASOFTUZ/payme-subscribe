@@ -26,7 +26,7 @@ class ReceiptService extends BaseService
     public function create(CreateReceiptRequest $dto): CreateReceiptResponse
     {
         $response = $this->sendRequest('receipts.create', $dto->toArray());
-        return CreateReceiptResponse::from($response['receipt']);
+        return CreateReceiptResponse::from([...$response['receipt'], '_internalReqId' => $response['_req_id']]);
     }
 
     /**
@@ -41,7 +41,7 @@ class ReceiptService extends BaseService
     public function pay(string $id, string $token, array $payer = null): ReceiptPayResponse
     {
         $response = $this->sendRequest('receipts.pay', compact('id', 'token', 'payer'));
-        return ReceiptPayResponse::from($response['receipt']);
+        return ReceiptPayResponse::from([...$response['receipt'], '_internalReqId' => $response['_req_id']]);
     }
 
     /**
@@ -68,7 +68,7 @@ class ReceiptService extends BaseService
     public function cancel(string $id): ReceiptCancelResponse
     {
         $request = $this->sendRequest('receipts.cancel', compact('id'));
-        return ReceiptCancelResponse::from($request['receipt']);
+        return ReceiptCancelResponse::from([...$request['receipt'], '_internalReqId' => $request['_req_id']]);
     }
 
     /**
@@ -94,7 +94,7 @@ class ReceiptService extends BaseService
     public function get(string $id): ReceiptGetResponse
     {
         $request = $this->sendRequest('receipts.get', compact('id'));
-        return ReceiptGetResponse::from($request);
+        return ReceiptGetResponse::from($request['receipt']);
     }
 
     /**
