@@ -57,7 +57,7 @@ abstract class BaseService
              throw new PaymeException($json['error']['message'] ?? 'Unknown error', $json['error']['code']);
         }
 
-        return $json;
+        return ['_req_id' => $this->_id, ...$json];
     }
 
     /**

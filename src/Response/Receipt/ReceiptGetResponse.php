@@ -1,16 +1,14 @@
 <?php
 
-namespace Megago\PaymeSubscribe\Request\Receipt;
+namespace Megago\PaymeSubscribe\Response\Receipt;
 
-
-use Megago\PaymeSubscribe\Enum\ReceiptState;
 use Spatie\LaravelData\Attributes\MapInputName;
 use Spatie\LaravelData\Data;
 
-class ReceiptPayResponse extends Data
+class ReceiptGetResponse extends Data
 {
     public function __construct(
-        #[MapInputName('_id')]
+        #[MapInputName('id')]
         public string  $id,
         #[MapInputName('create_time')]
         public int     $createTime,
@@ -26,17 +24,17 @@ class ReceiptPayResponse extends Data
         public int     $currency,
         public int     $commission,
         public array   $merchant,
+        public ?string $meta,
+        public ?array  $card,
+        public ?string $category,
+        public ?string $error,
         #[MapInputName('processing_id')]
-        public int     $processingId,
-        public array   $card,
-        public array   $payer,
-        public array   $account,
-        public ?array  $meta,
-        public ?array  $creator,
-        public ?array  $category,
-        public ?array  $error,
+        public ?string $processingId,
         public ?string $description,
         public ?array  $detail,
+        public array   $account,
+        #[MapInputName('_req_id')]
+        public string $_internalReqId,
 
     )
     {
@@ -44,6 +42,6 @@ class ReceiptPayResponse extends Data
 
     public function isOk(): bool
     {
-        return $this->state === ReceiptState::PAID->value && $this->id !== null;
+        return $this->state !== null && $this->id !== null;
     }
 }

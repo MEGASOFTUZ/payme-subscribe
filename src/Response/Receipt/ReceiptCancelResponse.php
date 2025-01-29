@@ -1,11 +1,11 @@
 <?php
 
-namespace Megago\PaymeSubscribe\Request\Receipt;
+namespace Megago\PaymeSubscribe\Response\Receipt;
 
 use Spatie\LaravelData\Attributes\MapInputName;
 use Spatie\LaravelData\Data;
 
-class ReceiptGetResponse extends Data
+class ReceiptCancelResponse extends Data
 {
     public function __construct(
         #[MapInputName('id')]
@@ -25,14 +25,16 @@ class ReceiptGetResponse extends Data
         public int     $commission,
         public array   $merchant,
         public ?string $meta,
-        public ?array  $card,
+        public ?string $card,
         public ?string $category,
         public ?string $error,
         #[MapInputName('processing_id')]
         public ?string $processingId,
         public ?string $description,
-        public ?array  $detail,
+        public ?string $detail,
         public array   $account,
+        #[MapInputName('_req_id')]
+        public string $_internalReqId,
 
     )
     {
@@ -40,6 +42,6 @@ class ReceiptGetResponse extends Data
 
     public function isOk(): bool
     {
-        return $this->state !== null && $this->id !== null;
+        return $this->state === 21 && $this->id !== null;
     }
 }

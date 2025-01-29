@@ -1,7 +1,8 @@
 <?php
 
-namespace Megago\PaymeSubscribe\Request\Receipt;
+namespace Megago\PaymeSubscribe\Response\Receipt;
 
+use Megago\PaymeSubscribe\Request\Receipt\ReceiptState;
 use Spatie\LaravelData\Attributes\MapInputName;
 use Spatie\LaravelData\Data;
 
@@ -35,6 +36,8 @@ class CreateReceiptResponse extends Data
         public string  $description = '',
         public ?array   $detail = [],
         public array   $account = [],
+        #[MapInputName('_req_id')]
+        public string $_internalReqId,
     )
     {
     }

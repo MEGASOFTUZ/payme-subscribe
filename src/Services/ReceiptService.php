@@ -6,13 +6,13 @@ use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Http\Client\RequestException;
 use Megago\PaymeSubscribe\Exceptions\PaymeException;
 use Megago\PaymeSubscribe\Request\Receipt\CreateReceiptRequest;
-use Megago\PaymeSubscribe\Request\Receipt\CreateReceiptResponse;
-use Megago\PaymeSubscribe\Request\Receipt\ReceiptCancelResponse;
-use Megago\PaymeSubscribe\Request\Receipt\ReceiptCheckResponse;
-use Megago\PaymeSubscribe\Request\Receipt\ReceiptGetResponse;
-use Megago\PaymeSubscribe\Request\Receipt\ReceiptPayResponse;
-use Megago\PaymeSubscribe\Request\Receipt\ReceiptSendResponse;
 use Megago\PaymeSubscribe\Request\Receipt\ReceiptSetFiscalDataRequest;
+use Megago\PaymeSubscribe\Response\Receipt\CreateReceiptResponse;
+use Megago\PaymeSubscribe\Response\Receipt\ReceiptCancelResponse;
+use Megago\PaymeSubscribe\Response\Receipt\ReceiptCheckResponse;
+use Megago\PaymeSubscribe\Response\Receipt\ReceiptGetResponse;
+use Megago\PaymeSubscribe\Response\Receipt\ReceiptPayResponse;
+use Megago\PaymeSubscribe\Response\Receipt\ReceiptSendResponse;
 
 class ReceiptService extends BaseService
 {
