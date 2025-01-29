@@ -28,12 +28,13 @@ class CardService extends BaseService
         }
 
         $response = $this->sendRequest('cards.create', $number->toArray());
-
         return CardResponse::from([
             'card' => Card::from([
                 'number' => $response['card']['number'],
                 'expire' => $response['card']['expire']
-            ], ...$response['card'])
+            ]),
+            ...$response['card'],
+            ...$response,
         ]);
     }
 
