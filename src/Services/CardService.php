@@ -67,7 +67,9 @@ class CardService extends BaseService
             'card' => Card::from([
                 'number' => $response['card']['number'],
                 'expire' => $response['card']['expire']
-            ], ...$response['card'])
+            ]),
+            ...$response['card'],
+            ...$response,
         ]);
     }
 
@@ -85,7 +87,9 @@ class CardService extends BaseService
             'card' => Card::from([
                 'number' => $response['card']['number'],
                 'expire' => $response['card']['expire']
-            ], ...$response['card'])
+            ]),
+            ...$response['card'],
+            ...$response,
         ]);
     }
 }
