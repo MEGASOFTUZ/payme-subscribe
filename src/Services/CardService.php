@@ -7,6 +7,7 @@ use Illuminate\Http\Client\RequestException;
 use Megago\PaymeSubscribe\Dto\Card;
 use Megago\PaymeSubscribe\Exceptions\PaymeException;
 use Megago\PaymeSubscribe\Request\Card\CreateCardRequest;
+use Megago\PaymeSubscribe\Response\Card\CardRemoveResponse;
 use Megago\PaymeSubscribe\Response\Card\CardResponse;
 use Megago\PaymeSubscribe\Response\Card\GetVerifyCodeResponse;
 
@@ -91,5 +92,18 @@ class CardService extends BaseService
             ...$response['card'],
             ...$response,
         ]);
+    }
+
+    /**
+     * @param string $token
+     * @return CardRemoveResponse
+     * @throws ConnectionException
+     * @throws PaymeException
+     * @throws RequestException
+     */
+    public function remove(string $token): CardRemoveResponse
+    {
+        $response = $this->sendRequest('cards.remove', compact('token'));
+        return CardRemoveResponse::from($response);
     }
 }
