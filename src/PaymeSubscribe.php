@@ -24,7 +24,7 @@ class PaymeSubscribe
             $options = is_string($proxy_url) && str_contains($proxy_url, '://') && strlen($proxy_url) > 12 ? ['proxy' => $proxy_url] : [];
 
             $this->client = Http::baseUrl($config['base_url'])
-                ->withHeaders(['X-Requested-With' => $config['request_from'] ?? 'Merchant Gateway', 'X-Auth' => $config['merchant_id']. ':' . $config['key']])
+                ->withHeaders(['X-Requested-With' => $config['request_from'] ?? 'Merchant Gateway'])
                 ->asJson()->withOptions($options);
 
         } catch (\Throwable) {
@@ -34,11 +34,11 @@ class PaymeSubscribe
 
     public function card(): CardService
     {
-        return new CardService($this->client);
+        return new CardService($this->client->withHeader('X-Auth', config('payme-subscribe.merchant_id')));
     }
 
     public function receipt(): ReceiptService
     {
-        return new ReceiptService($this->client);
+        return new ReceiptService($this->client->withHeader('X-Auth', config('payme-subscribe.merchant_id') . ':' . config('payme-subscribe.key')));
     }
 }
