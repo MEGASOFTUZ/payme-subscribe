@@ -28,8 +28,13 @@ class CardService extends BaseService
         }
 
         $response = $this->sendRequest('cards.create', $number->toArray());
-        $response['card']['_req_id'] = $response['_req_id'];
-        return CardResponse::from($response['card']);
+
+        return CardResponse::from([
+            'card' => Card::from([
+                'number' => $response['card']['number'],
+                'expire' => $response['card']['expiry']
+            ], ...$response['card'])
+        ]);
     }
 
     /**
@@ -57,8 +62,12 @@ class CardService extends BaseService
     public function verify(string $token, string $code): CardResponse
     {
         $response = $this->sendRequest('cards.verify', compact('token', 'code'));
-        $response['card']['_req_id'] = $response['_req_id'];
-        return CardResponse::from($response['card']);
+        return CardResponse::from([
+            'card' => Card::from([
+                'number' => $response['card']['number'],
+                'expire' => $response['card']['expiry']
+            ], ...$response['card'])
+        ]);
     }
 
     /**
@@ -71,7 +80,11 @@ class CardService extends BaseService
     public function check(string $token): CardResponse
     {
         $response = $this->sendRequest('cards.check', compact('token'));
-        $response['card']['_req_id'] = $response['_req_id'];
-        return CardResponse::from($response['card']);
+        return CardResponse::from([
+            'card' => Card::from([
+                'number' => $response['card']['number'],
+                'expire' => $response['card']['expiry']
+            ], ...$response['card'])
+        ]);
     }
 }
