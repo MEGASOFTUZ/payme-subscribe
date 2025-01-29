@@ -28,8 +28,8 @@ class CardService extends BaseService
         }
 
         $response = $this->sendRequest('cards.create', $number->toArray());
-
-        return CardResponse::from(['card' => Card::from(['number' => $response['card']['number'], 'expire' => $response['card']['expire']]), 'recurrent' => $response['card']['recurrent'], 'verify' => $response['card']['verify']]);
+        $response['card']['_req_id'] = $response['_req_id'];
+        return CardResponse::from($response['card']);
     }
 
     /**
@@ -57,8 +57,8 @@ class CardService extends BaseService
     public function verify(string $token, string $code): CardResponse
     {
         $response = $this->sendRequest('cards.verify', compact('token', 'code'));
-
-        return CardResponse::from(['card' => Card::from(['number' => $response['card']['number'], 'expire' => $response['card']['expire']]), 'recurrent' => $response['card']['rucurrent'], 'verify' => $response['card']['verify']]);
+        $response['card']['_req_id'] = $response['_req_id'];
+        return CardResponse::from($response['card']);
     }
 
     /**
@@ -71,7 +71,7 @@ class CardService extends BaseService
     public function check(string $token): CardResponse
     {
         $response = $this->sendRequest('cards.check', compact('token'));
-
-        return CardResponse::from(['card' => Card::from(['number' => $response['card']['number'], 'expire' => $response['card']['expire']]), 'recurrent' => $response['card']['rucurrent'], 'verify' => $response['card']['verify']]);
+        $response['card']['_req_id'] = $response['_req_id'];
+        return CardResponse::from($response['card']);
     }
 }
