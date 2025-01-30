@@ -10,6 +10,7 @@ class ReceiptAccount extends Data
         public function __construct(
             #[MapOutputName('contract_number')]
             public readonly string $contractNumber,
+            #[MapOutputName('phone_number')]
             public readonly string $phone,
             #[MapOutputName('order_id')]
             public readonly int $orderId,
