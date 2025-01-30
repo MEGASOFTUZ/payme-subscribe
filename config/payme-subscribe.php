@@ -9,4 +9,5 @@ return [
     'merchant_id' => env('PAYME_MERCHANT_ID', ''),
     'key' => env('PAYME_KEY', ''),
     'request_from' => env('PAYME_REQUEST_FROM', 'Megago'),
+    'enable_logs' => env('PAYME_LOGS_ENABLED', false),
 ];

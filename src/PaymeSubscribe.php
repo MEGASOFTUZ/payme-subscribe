@@ -23,7 +23,7 @@ class PaymeSubscribe
             $proxy_url = $this->config['proxy_url'] ?? (($config['proxy_proto'] ?? '') . '://' . ($config['proxy_host'] ?? '') . ':' . ($config['proxy_port'] ?? '')) ?? '';
             $options = is_string($proxy_url) && str_contains($proxy_url, '://') && strlen($proxy_url) > 12 ? ['proxy' => $proxy_url] : [];
 
-            $this->client = Http::baseUrl($config['base_url'])
+            $this->client = Http::baseUrl($config['base_url'])->logWhen($config['enable_logs'] ?? false)
                 ->withHeaders(['X-Requested-With' => $config['request_from'] ?? 'Merchant Gateway'])
                 ->asJson()->withOptions($options);
 
