@@ -34,11 +34,11 @@ class PaymeSubscribe
 
     public function card(): CardService
     {
-        return new CardService($this->client->withHeader('X-Auth', config('payme-subscribe.merchant_id')));
+        return new CardService($this->client->xAuthHeader(config('payme-subscribe.merchant_id')));
     }
 
     public function receipt(): ReceiptService
     {
-        return new ReceiptService($this->client->withHeader('X-Auth', config('payme-subscribe.merchant_id') . ':' . config('payme-subscribe.key')));
+        return new ReceiptService($this->client->xAuthHeader(config('payme-subscribe.merchant_id') . ':' . config('payme-subscribe.key')));
     }
 }

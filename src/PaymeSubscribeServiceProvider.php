@@ -2,9 +2,9 @@
 
 namespace Megago\PaymeSubscribe;
 
+use Illuminate\Http\Client\PendingRequest;
 use Spatie\LaravelPackageTools\Package;
 use Spatie\LaravelPackageTools\PackageServiceProvider;
-use Megago\PaymeSubscribe\Commands\PaymeSubscribeCommand;
 
 class PaymeSubscribeServiceProvider extends PackageServiceProvider
 {
@@ -18,5 +18,14 @@ class PaymeSubscribeServiceProvider extends PackageServiceProvider
         $package
             ->name('payme-subscribe')
             ->hasConfigFile();
+    }
+
+    public function bootingPackage()
+    {
+        parent::bootingPackage();
+        PendingRequest::macro('xAuthHeader', function (string $method) {
+            $this->options['headers']['X-Auth'] = $method;
+            return $this;
+        });
     }
 }
