@@ -23,7 +23,7 @@ abstract class BaseService
 
     protected function baseUrl($url): static
     {
-        $this->client = $this->client->baseUrl($url);
+        $this->client = $this->client->logWhen(config('payme-subscribe.enable_logs'))->baseUrl($url);
 
         return $this;
     }
